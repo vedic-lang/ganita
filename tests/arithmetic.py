@@ -45,19 +45,19 @@ for _ in range(30):
     ])
 
 errors = {
-    "vargamula(-1)": "nonnegative",
-    "kramagunita(-1)": "nonnegative integer",
-    "kramagunita(1.5)": "safe integer",
-    "mahattama(9007199254740992, 2)": "safe integer",
-    "laghuttama(9007199254740991, 2)": "safe integer",
-    "ghata(0, -1)": "divide by zero",
-    "ghata(-8, 0.5)": "integer exponent",
-    "sparshajya(paridhi / 2)": "cosine is zero",
-    "laghu(8, 1)": "base other than one",
-    "laghu10(0)": "positive argument",
-    "ekadhikena(34)": "ending in 5",
-    "varga(asankhya)": "finite number",
-    'jya("text")': "finite number",
+    "vargamula(-1)": "अनृणा सङ्ख्या",
+    "kramagunita(-1)": "अनृणः पूर्णाङ्कः",
+    "kramagunita(1.5)": "निर्दिष्टसीमायां पूर्णाङ्कः",
+    "mahattama(9007199254740992, 2)": "निर्दिष्टसीमायां पूर्णाङ्कः",
+    "laghuttama(9007199254740991, 2)": "निर्दिष्टसीमायां पूर्णाङ्कः",
+    "ghata(0, -1)": "शून्येन भागः निषिद्धः",
+    "ghata(-8, 0.5)": "पूर्णाङ्कः घातः",
+    "sparshajya(paridhi / 2)": "कोज्या शून्या",
+    "laghu(8, 1)": "एकभिन्नश्च आधारः",
+    "laghu10(0)": "धना सङ्ख्या",
+    "ekadhikena(34)": "पञ्चान्तः",
+    "varga(asankhya)": "परिमिता सङ्ख्या",
+    'jya("text")': "परिमिता सङ्ख्या",
 }
 prefix = f'आवाहन "{library}";\n'
 digits = str.maketrans("०१२३४५६७८९", "0123456789")

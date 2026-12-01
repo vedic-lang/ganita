@@ -16,7 +16,7 @@ Run these examples with the Vedic CLI. The checks can be run from this checkout 
 
 ```vedic
 आवाहन "./lib.ved";
-वद(jya(rediyana(30))); # approximately ०.५
+वद(jya(rediyana(30))); # प्रायः ०.५
 वद(karna(3, 4));       # ५
 ```
 
@@ -24,7 +24,7 @@ Run these examples with the Vedic CLI. The checks can be run from this checkout 
 
 ```vedic
 आवाहन "./lib.ved";
-वद(laghu10(1000), laghu(8, 2)); # approximately ३ ३
+वद(laghu10(1000), laghu(8, 2)); # प्रायः ३ ३
 वद(mahattama(54, 24), laghuttama(6, 8)); # ६ २४
 ```
 

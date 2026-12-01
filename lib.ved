@@ -1,377 +1,377 @@
-# Circle constant, Euler's number, positive infinity, and not-a-number.
-मान paridhi = 3.141592653589793;
-मान prakriti = 2.718281828459045;
+# वृत्तपरिधिव्यासयोः अनुपातः, प्राकृतिकघातस्य आधारः, धनानन्तम्, असङ्ख्या च।
+मान paridhi = ३.१४१५९२६५३५८९७९३;
+मान prakriti = २.७१८२८१८२८४५९०४५;
 मान ananta = अंक("inf");
 मान asankhya = अंक("NaN");
 
-सूत्र ganita_sankhya(x, nama) {
-    यदि (प्रकार(x) != "अंक" || x != x || x == ananta || x == -ananta) {
-        त्रुटि(nama + ": expected a finite number");
+सूत्र ganita_sankhya(sankhya, naama) {
+    यदि (प्रकार(sankhya) != "अंक" || sankhya != sankhya || sankhya == ananta || sankhya == -ananta) {
+        त्रुटि(naama + ": परिमिता सङ्ख्या अपेक्षिता");
     }
-    फल x;
+    फल sankhya;
 }
 
-सूत्र ganita_purna(x, nama) {
-    ganita_sankhya(x, nama);
-    यदि (x % 1 != 0 || x > 9007199254740991 || x < -9007199254740991) {
-        त्रुटि(nama + ": expected a safe integer");
+सूत्र ganita_purna(sankhya, naama) {
+    ganita_sankhya(sankhya, naama);
+    यदि (sankhya % १ != ० || sankhya > ९००७१९९२५४७४०९९१ || sankhya < -९००७१९९२५४७४०९९१) {
+        त्रुटि(naama + ": निर्दिष्टसीमायां पूर्णाङ्कः अपेक्षितः");
     }
-    फल x;
+    फल sankhya;
 }
 
-# Square a number.
-सूत्र varga(x) {
-    ganita_sankhya(x, "varga");
-    फल x * x;
+# सङ्ख्यायाः वर्गः।
+सूत्र varga(sankhya) {
+    ganita_sankhya(sankhya, "varga");
+    फल sankhya * sankhya;
 }
 
-# Preserve the name provided by the first Ganita package.
-सूत्र वर्ग(x) {
-    फल x * x;
+# पूर्वप्रकाशितस्य वर्गसूत्रस्य नाम।
+सूत्र वर्ग(sankhya) {
+    फल sankhya * sankhya;
 }
 
-# Cube a number.
-सूत्र ghana(x) {
-    ganita_sankhya(x, "ghana");
-    फल x * x * x;
+# सङ्ख्यायाः घनः।
+सूत्र ghana(sankhya) {
+    ganita_sankhya(sankhya, "ghana");
+    फल sankhya * sankhya * sankhya;
 }
 
-# Absolute value of a finite number.
-सूत्र parama(x) {
-    ganita_sankhya(x, "parama");
-    यदि (x < 0) {
-        फल -x;
+# परिमितसङ्ख्यायाः निरपेक्षमानम्।
+सूत्र parama(sankhya) {
+    ganita_sankhya(sankhya, "parama");
+    यदि (sankhya < ०) {
+        फल -sankhya;
     }
-    फल x + 0;
+    फल sankhya + ०;
 }
 
-# Round down to the nearest integer.
-सूत्र adhah(x) {
-    ganita_sankhya(x, "adhah");
-    मान shesha = x % 1;
-    यदि (shesha < 0) {
-        फल (x - shesha) - 1;
+# दत्तसङ्ख्यायाः समः अथवा ततो न्यूनः महत्तमः पूर्णाङ्कः।
+सूत्र adhah(sankhya) {
+    ganita_sankhya(sankhya, "adhah");
+    मान shesha = sankhya % १;
+    यदि (shesha < ०) {
+        फल (sankhya - shesha) - १;
     }
-    फल x - shesha;
+    फल sankhya - shesha;
 }
 
-# Round up to the nearest integer.
-सूत्र urdhva(x) {
-    ganita_sankhya(x, "urdhva");
-    मान shesha = x % 1;
-    यदि (shesha > 0) {
-        फल (x - shesha) + 1;
+# दत्तसङ्ख्यायाः समः अथवा ततोऽधिकः लघुतमः पूर्णाङ्कः।
+सूत्र urdhva(sankhya) {
+    ganita_sankhya(sankhya, "urdhva");
+    मान shesha = sankhya % १;
+    यदि (shesha > ०) {
+        फल (sankhya - shesha) + १;
     }
-    फल x - shesha;
+    फल sankhya - shesha;
 }
 
-# Scale into a small interval before Newton iteration to handle extreme magnitudes.
-सूत्र ganita_mula(x, ghana_mula) {
-    यदि (x == 0) {
-        फल x;
+# पुनरावृत्त्या मूलानयनात् पूर्वं सङ्ख्यां लघ्वन्तराले स्थापयति।
+सूत्र ganita_mula(sankhya, ghana_sanketa) {
+    यदि (sankhya == ०) {
+        फल sankhya;
     }
-    मान mana = 1;
-    मान guna = 4;
-    यदि (ghana_mula) {
-        guna = 8;
+    मान mana = १;
+    मान guna = ४;
+    यदि (ghana_sanketa) {
+        guna = ८;
     }
-    पर्यन्त (x < 1) {
-        x = x * guna;
-        mana = mana / 2;
+    पर्यन्त (sankhya < १) {
+        sankhya = sankhya * guna;
+        mana = mana / २;
     }
-    पर्यन्त (x >= guna) {
-        x = x / guna;
-        mana = mana * 2;
+    पर्यन्त (sankhya >= guna) {
+        sankhya = sankhya / guna;
+        mana = mana * २;
     }
-    मान mula = 1;
-    चक्र (मान i = 0; i < 8; i = i + 1) {
-        यदि (ghana_mula) {
-            mula = (2 * mula + x / (mula * mula)) / 3;
+    मान mula = १;
+    चक्र (मान anukrama = ०; anukrama < ८; anukrama = anukrama + १) {
+        यदि (ghana_sanketa) {
+            mula = (२ * mula + sankhya / (mula * mula)) / ३;
         } अथ {
-            mula = (mula + x / mula) / 2;
+            mula = (mula + sankhya / mula) / २;
         }
     }
     फल mula * mana;
 }
 
-# Square root of a nonnegative number.
-सूत्र vargamula(x) {
-    ganita_sankhya(x, "vargamula");
-    यदि (x < 0) {
-        त्रुटि("vargamula: square root requires a nonnegative number");
+# अनृणसङ्ख्यायाः वर्गमूलम्।
+सूत्र vargamula(sankhya) {
+    ganita_sankhya(sankhya, "vargamula");
+    यदि (sankhya < ०) {
+        त्रुटि("vargamula: वर्गमूलाय अनृणा सङ्ख्या अपेक्षिता");
     }
-    फल ganita_mula(x, असत्य);
+    फल ganita_mula(sankhya, असत्य);
 }
 
-# Real cube root, including for negative numbers.
-सूत्र ghanamula(x) {
-    ganita_sankhya(x, "ghanamula");
-    यदि (x < 0) {
-        फल -ganita_mula(-x, सत्य);
+# धनऋणयोः वास्तविकं घनमूलम्।
+सूत्र ghanamula(sankhya) {
+    ganita_sankhya(sankhya, "ghanamula");
+    यदि (sankhya < ०) {
+        फल -ganita_mula(-sankhya, सत्य);
     }
-    फल ganita_mula(x, सत्य);
+    फल ganita_mula(sankhya, सत्य);
 }
 
-# Natural logarithm on a positive number, reduced by powers of two.
-सूत्र ganita_ln(x) {
-    मान ghata_dvi = 0;
-    पर्यन्त (x > 1.4142135623730951) {
-        x = x / 2;
-        ghata_dvi = ghata_dvi + 1;
+# धनसङ्ख्यायाः प्राकृतिकः लघुगणकः। द्विघातैः मानं लघूकरोति।
+सूत्र ganita_prakrita_laghu(sankhya) {
+    मान ghata_dvi = ०;
+    पर्यन्त (sankhya > १.४१४२१३५६२३७३०९५१) {
+        sankhya = sankhya / २;
+        ghata_dvi = ghata_dvi + १;
     }
-    पर्यन्त (x < 0.7071067811865476) {
-        x = x * 2;
-        ghata_dvi = ghata_dvi - 1;
+    पर्यन्त (sankhya < ०.७०७१०६७८११८६५४७६) {
+        sankhya = sankhya * २;
+        ghata_dvi = ghata_dvi - १;
     }
-    मान y = (x - 1) / (x + 1);
-    मान y2 = y * y;
-    मान pada = y;
-    मान yoga = y;
-    चक्र (मान i = 3; i <= 25; i = i + 2) {
-        pada = pada * y2;
-        yoga = yoga + pada / i;
+    मान apara = (sankhya - १) / (sankhya + १);
+    मान apara_varga = apara * apara;
+    मान pada = apara;
+    मान yoga = apara;
+    चक्र (मान anukrama = ३; anukrama <= २५; anukrama = anukrama + २) {
+        pada = pada * apara_varga;
+        yoga = yoga + pada / anukrama;
     }
-    फल 2 * yoga + ghata_dvi * 0.6931471805599453;
+    फल २ * yoga + ghata_dvi * ०.६९३१४७१८०५५९९४५३;
 }
 
-# Exponential via a Taylor series on a short interval and binary scaling.
-सूत्र ganita_exp(x) {
-    यदि (x > 709.782712893384) {
+# लघ्वन्तराले श्रेण्या प्राकृतिकघातम् आनयति, ततः द्विघातेन गुणयति।
+सूत्र ganita_prakrita_ghata(sankhya) {
+    यदि (sankhya > ७०९.७८२७१२८९३३८४) {
         फल ananta;
     }
-    यदि (x < -745.1332191019411) {
-        फल 0;
+    यदि (sankhya < -७४५.१३३२१९१०१९४११) {
+        फल ०;
     }
-    मान ln_dvi = 0.6931471805599453;
-    मान ghata_dvi = adhah(x / ln_dvi);
-    मान shesha = (x - ghata_dvi * 0.6931471803691238) - ghata_dvi * 0.00000000019082149292705877;
-    मान pada = 1;
-    मान yoga = 1;
-    चक्र (मान i = 1; i <= 17; i = i + 1) {
-        pada = pada * shesha / i;
+    मान laghu_dvi = ०.६९३१४७१८०५५९९४५३;
+    मान ghata_dvi = adhah(sankhya / laghu_dvi);
+    मान shesha = (sankhya - ghata_dvi * ०.६९३१४७१८०३६९१२३८) - ghata_dvi * ०.०००००००००१९०८२१४९२९२७०५८७७;
+    मान pada = १;
+    मान yoga = १;
+    चक्र (मान anukrama = १; anukrama <= १७; anukrama = anukrama + १) {
+        pada = pada * shesha / anukrama;
         yoga = yoga + pada;
     }
-    पर्यन्त (ghata_dvi > 0) {
-        yoga = yoga * 2;
-        ghata_dvi = ghata_dvi - 1;
+    पर्यन्त (ghata_dvi > ०) {
+        yoga = yoga * २;
+        ghata_dvi = ghata_dvi - १;
     }
-    पर्यन्त (ghata_dvi < 0) {
-        yoga = yoga / 2;
-        ghata_dvi = ghata_dvi + 1;
-    }
-    फल yoga;
-}
-
-# Real power. Integer exponents use repeated squaring. Zero to zero is one.
-सूत्र ghata(x, y) {
-    ganita_sankhya(x, "ghata");
-    ganita_sankhya(y, "ghata");
-    यदि (y == 0) {
-        फल 1;
-    }
-    यदि (x == 0) {
-        यदि (y < 0) {
-            त्रुटि("ghata: zero to a negative power would divide by zero");
-        }
-        फल 0;
-    }
-    यदि (y % 1 != 0) {
-        यदि (x < 0) {
-            त्रुटि("ghata: a negative base requires an integer exponent");
-        }
-        फल ganita_exp(y * ganita_ln(x));
-    }
-    यदि (y < 0) {
-        x = 1 / x;
-        y = -y;
-    }
-    मान yoga = 1;
-    पर्यन्त (y > 0) {
-        यदि (y % 2 != 0) {
-            yoga = yoga * x;
-        }
-        y = adhah(y / 2);
-        यदि (y > 0) {
-            x = x * x;
-        }
+    पर्यन्त (ghata_dvi < ०) {
+        yoga = yoga / २;
+        ghata_dvi = ghata_dvi + १;
     }
     फल yoga;
 }
 
-# Factorial of a nonnegative integer. Above 170 the result overflows to infinity.
-सूत्र kramagunita(n) {
-    ganita_purna(n, "kramagunita");
-    यदि (n < 0) {
-        त्रुटि("kramagunita: factorial requires a nonnegative integer");
+# वास्तविकः घातः। पूर्णघाते पुनर्वर्गीकरणम्। शून्यस्य शून्यघातः एकः।
+सूत्र ghata(sankhya, apara) {
+    ganita_sankhya(sankhya, "ghata");
+    ganita_sankhya(apara, "ghata");
+    यदि (apara == ०) {
+        फल १;
     }
-    यदि (n > 170) {
+    यदि (sankhya == ०) {
+        यदि (apara < ०) {
+            त्रुटि("ghata: शून्यस्य ऋणघाते शून्येन भागः निषिद्धः");
+        }
+        फल ०;
+    }
+    यदि (apara % १ != ०) {
+        यदि (sankhya < ०) {
+            त्रुटि("ghata: ऋणाधारे पूर्णाङ्कः घातः अपेक्षितः");
+        }
+        फल ganita_prakrita_ghata(apara * ganita_prakrita_laghu(sankhya));
+    }
+    यदि (apara < ०) {
+        sankhya = १ / sankhya;
+        apara = -apara;
+    }
+    मान yoga = १;
+    पर्यन्त (apara > ०) {
+        यदि (apara % २ != ०) {
+            yoga = yoga * sankhya;
+        }
+        apara = adhah(apara / २);
+        यदि (apara > ०) {
+            sankhya = sankhya * sankhya;
+        }
+    }
+    फल yoga;
+}
+
+# अनृणपूर्णाङ्कस्य क्रमगुणितम्। १७० इत्यस्मादधिके फलम् अनन्तम्।
+सूत्र kramagunita(purna) {
+    ganita_purna(purna, "kramagunita");
+    यदि (purna < ०) {
+        त्रुटि("kramagunita: क्रमगुणिताय अनृणः पूर्णाङ्कः अपेक्षितः");
+    }
+    यदि (purna > १७०) {
         फल ananta;
     }
-    मान guna = 1;
-    चक्र (मान i = 2; i <= n; i = i + 1) {
-        guna = guna * i;
+    मान guna = १;
+    चक्र (मान anukrama = २; anukrama <= purna; anukrama = anukrama + १) {
+        guna = guna * anukrama;
     }
     फल guna;
 }
 
-# Nonnegative greatest common divisor, using Euclid's algorithm.
-सूत्र mahattama(a, b) {
-    a = parama(ganita_purna(a, "mahattama"));
-    b = parama(ganita_purna(b, "mahattama"));
-    पर्यन्त (b != 0) {
-        मान shesha = a % b;
-        a = b;
-        b = shesha;
+# शेषप्रक्रियया अनृणः महत्तमसाधारणभाजकः।
+सूत्र mahattama(prathama, dvitiya) {
+    prathama = parama(ganita_purna(prathama, "mahattama"));
+    dvitiya = parama(ganita_purna(dvitiya, "mahattama"));
+    पर्यन्त (dvitiya != ०) {
+        मान shesha = prathama % dvitiya;
+        prathama = dvitiya;
+        dvitiya = shesha;
     }
-    फल a;
+    फल prathama;
 }
 
-# Nonnegative least common multiple. Reject results outside the safe integer range.
-सूत्र laghuttama(a, b) {
-    a = parama(ganita_purna(a, "laghuttama"));
-    b = parama(ganita_purna(b, "laghuttama"));
-    यदि (a == 0 || b == 0) {
-        फल 0;
+# अनृणः लघुतमसाधारणगुणजः। फलस्य पूर्णाङ्कसीमां परीक्षते।
+सूत्र laghuttama(prathama, dvitiya) {
+    prathama = parama(ganita_purna(prathama, "laghuttama"));
+    dvitiya = parama(ganita_purna(dvitiya, "laghuttama"));
+    यदि (prathama == ० || dvitiya == ०) {
+        फल ०;
     }
-    फल ganita_purna((a / mahattama(a, b)) * b, "laghuttama");
+    फल ganita_purna((prathama / mahattama(prathama, dvitiya)) * dvitiya, "laghuttama");
 }
 
-# Convert radians to degrees.
-सूत्र amsha(x) {
-    ganita_sankhya(x, "amsha");
-    फल x * (180 / paridhi);
+# त्रिज्यामानात् कोणांशान् आनयति।
+सूत्र amsha(sankhya) {
+    ganita_sankhya(sankhya, "amsha");
+    फल sankhya * (१८० / paridhi);
 }
 
-# Convert degrees to radians.
-सूत्र rediyana(x) {
-    ganita_sankhya(x, "rediyana");
-    फल x * (paridhi / 180);
+# कोणांशेभ्यः त्रिज्यामानम् आनयति।
+सूत्र rediyana(sankhya) {
+    ganita_sankhya(sankhya, "rediyana");
+    फल sankhya * (paridhi / १८०);
 }
 
-सूत्र ganita_kona(x) {
-    x = x % (2 * paridhi);
-    यदि (x > paridhi) {
-        x = x - 2 * paridhi;
-    } अथ यदि (x < -paridhi) {
-        x = x + 2 * paridhi;
+सूत्र ganita_kona(sankhya) {
+    sankhya = sankhya % (२ * paridhi);
+    यदि (sankhya > paridhi) {
+        sankhya = sankhya - २ * paridhi;
+    } अथ यदि (sankhya < -paridhi) {
+        sankhya = sankhya + २ * paridhi;
     }
-    फल x;
+    फल sankhya;
 }
 
-सूत्र ganita_trikona(x, pada, prathama) {
-    मान y = -x * x;
+सूत्र ganita_trikona(sankhya, pada, prathama) {
+    मान apara = -sankhya * sankhya;
     मान yoga = pada;
-    चक्र (मान i = prathama; i <= 20; i = i + 2) {
-        pada = pada * y / (i * (i + 1));
+    चक्र (मान anukrama = prathama; anukrama <= २०; anukrama = anukrama + २) {
+        pada = pada * apara / (anukrama * (anukrama + १));
         yoga = yoga + pada;
     }
     फल yoga;
 }
 
-# Sine of an angle in radians.
-सूत्र jya(x) {
-    x = ganita_kona(ganita_sankhya(x, "jya"));
-    यदि (x > paridhi / 2) {
-        x = paridhi - x;
-    } अथ यदि (x < -paridhi / 2) {
-        x = -paridhi - x;
+# त्रिज्यामानेन दत्तस्य कोणस्य ज्या।
+सूत्र jya(sankhya) {
+    sankhya = ganita_kona(ganita_sankhya(sankhya, "jya"));
+    यदि (sankhya > paridhi / २) {
+        sankhya = paridhi - sankhya;
+    } अथ यदि (sankhya < -paridhi / २) {
+        sankhya = -paridhi - sankhya;
     }
-    फल ganita_trikona(x, x, 2);
+    फल ganita_trikona(sankhya, sankhya, २);
 }
 
-# Cosine of an angle in radians.
-सूत्र kojya(x) {
-    x = parama(ganita_kona(ganita_sankhya(x, "kojya")));
-    यदि (x > paridhi / 4) {
-        मान kona = paridhi / 2 - x;
-        फल ganita_trikona(kona, kona, 2);
+# त्रिज्यामानेन दत्तस्य कोणस्य कोज्या।
+सूत्र kojya(sankhya) {
+    sankhya = parama(ganita_kona(ganita_sankhya(sankhya, "kojya")));
+    यदि (sankhya > paridhi / ४) {
+        मान kona = paridhi / २ - sankhya;
+        फल ganita_trikona(kona, kona, २);
     }
-    फल ganita_trikona(x, 1, 1);
+    फल ganita_trikona(sankhya, १, १);
 }
 
-# Tangent of an angle in radians. Reject zero cosine.
-सूत्र sparshajya(x) {
-    ganita_sankhya(x, "sparshajya");
-    मान bhajaka = kojya(x);
-    यदि (bhajaka == 0) {
-        त्रुटि("sparshajya: tangent is undefined where cosine is zero");
+# त्रिज्यामानेन दत्तस्य कोणस्य स्पर्शज्या। कोज्या शून्या चेत् दोषः।
+सूत्र sparshajya(sankhya) {
+    ganita_sankhya(sankhya, "sparshajya");
+    मान bhajaka = kojya(sankhya);
+    यदि (bhajaka == ०) {
+        त्रुटि("sparshajya: कोज्या शून्या चेत् स्पर्शज्या अनिर्दिष्टा");
     }
-    फल jya(x) / bhajaka;
+    फल jya(sankhya) / bhajaka;
 }
 
-# Hypotenuse. Scale by the larger side before squaring.
-सूत्र karna(x, y) {
-    x = parama(ganita_sankhya(x, "karna"));
-    y = parama(ganita_sankhya(y, "karna"));
-    यदि (y > x) {
-        मान dharana = x;
-        x = y;
-        y = dharana;
+# कर्णः। वर्गीकरणात् पूर्वं दीर्घतरभुजया मानं लघूकरोति।
+सूत्र karna(sankhya, apara) {
+    sankhya = parama(ganita_sankhya(sankhya, "karna"));
+    apara = parama(ganita_sankhya(apara, "karna"));
+    यदि (apara > sankhya) {
+        मान dhaarana = sankhya;
+        sankhya = apara;
+        apara = dhaarana;
     }
-    यदि (x == 0) {
-        फल 0;
+    यदि (sankhya == ०) {
+        फल ०;
     }
-    मान anupata = y / x;
-    फल x * vargamula(1 + anupata * anupata);
+    मान anupata = apara / sankhya;
+    फल sankhya * vargamula(१ + anupata * anupata);
 }
 
-# Logarithm of a positive number in a positive base other than one.
-सूत्र laghu(x, base) {
-    ganita_sankhya(x, "laghu");
-    ganita_sankhya(base, "laghu");
-    यदि (x <= 0 || base <= 0 || base == 1) {
-        त्रुटि("laghu: expected a positive argument and a positive base other than one");
+# धनसङ्ख्यायाः लघुगणकः। आधारः धनः एकभिन्नश्च।
+सूत्र laghu(sankhya, aadhaara) {
+    ganita_sankhya(sankhya, "laghu");
+    ganita_sankhya(aadhaara, "laghu");
+    यदि (sankhya <= ० || aadhaara <= ० || aadhaara == १) {
+        त्रुटि("laghu: धना सङ्ख्या धनः एकभिन्नश्च आधारः अपेक्षितौ");
     }
-    फल ganita_ln(x) / ganita_ln(base);
+    फल ganita_prakrita_laghu(sankhya) / ganita_prakrita_laghu(aadhaara);
 }
 
-# Base-ten logarithm of a positive number.
-सूत्र laghu10(x) {
-    ganita_sankhya(x, "laghu10");
-    यदि (x <= 0) {
-        त्रुटि("laghu10: expected a positive argument");
+# धनसङ्ख्यायाः दशाधारलघुगणकः।
+सूत्र laghu10(sankhya) {
+    ganita_sankhya(sankhya, "laghu10");
+    यदि (sankhya <= ०) {
+        त्रुटि("laghu10: धना सङ्ख्या अपेक्षिता");
     }
-    फल ganita_ln(x) / 2.302585092994046;
+    फल ganita_prakrita_laghu(sankhya) / २.३०२५८५०९२९९४०४६;
 }
 
-# Square an integer ending in five by multiplying the prefix by its successor.
-सूत्र ekadhikena(n) {
-    n = parama(ganita_purna(n, "ekadhikena"));
-    यदि (n % 10 != 5) {
-        त्रुटि("ekadhikena: expected an integer ending in 5");
+# पञ्चान्तपूर्णाङ्कस्य वर्गः। पूर्वभागं तदेकाधिकेन गुणयति।
+सूत्र ekadhikena(purna) {
+    purna = parama(ganita_purna(purna, "ekadhikena"));
+    यदि (purna % १० != ५) {
+        त्रुटि("ekadhikena: पञ्चान्तः पूर्णाङ्कः अपेक्षितः");
     }
-    मान purva = (n - 5) / 10;
-    फल ganita_purna(100 * purva * (purva + 1) + 25, "ekadhikena");
+    मान purva = (purna - ५) / १०;
+    फल ganita_purna(१०० * purva * (purva + १) + २५, "ekadhikena");
 }
 
-# Multiply integers using the nearby decimal power and their signed differences.
-सूत्र nikhilam(a, b) {
-    ganita_purna(a, "nikhilam");
-    ganita_purna(b, "nikhilam");
-    मान chihna = 1;
-    यदि ((a < 0 && b >= 0) || (a >= 0 && b < 0)) {
-        chihna = -1;
+# समीपस्थेन दशघातेन सापेक्षान्तराभ्यां च पूर्णाङ्कौ गुणयति।
+सूत्र nikhilam(prathama, dvitiya) {
+    ganita_purna(prathama, "nikhilam");
+    ganita_purna(dvitiya, "nikhilam");
+    मान chihna = १;
+    यदि ((prathama < ० && dvitiya >= ०) || (prathama >= ० && dvitiya < ०)) {
+        chihna = -१;
     }
-    a = parama(a);
-    b = parama(b);
-    मान aadhaara = 1;
-    पर्यन्त (aadhaara * 5 < a && aadhaara * 5 < b) {
-        aadhaara = aadhaara * 10;
+    prathama = parama(prathama);
+    dvitiya = parama(dvitiya);
+    मान aadhaara = १;
+    पर्यन्त (aadhaara * ५ < prathama && aadhaara * ५ < dvitiya) {
+        aadhaara = aadhaara * १०;
     }
-    मान antar_a = a - aadhaara;
-    मान antar_b = b - aadhaara;
-    # Keep the intermediate terms bounded when the operands are far apart.
-    यदि (parama(antar_a) > aadhaara / 2 || parama(antar_b) > aadhaara / 2 || aadhaara > 10000000) {
-        फल ganita_purna(chihna * a * b, "nikhilam");
+    मान antar_prathama = prathama - aadhaara;
+    मान antar_dvitiya = dvitiya - aadhaara;
+    # दूरस्थयोः सङ्ख्ययोः मध्यवर्तिमानानि सीमायां स्थापयति।
+    यदि (parama(antar_prathama) > aadhaara / २ || parama(antar_dvitiya) > aadhaara / २ || aadhaara > १०००००००) {
+        फल ganita_purna(chihna * prathama * dvitiya, "nikhilam");
     }
-    फल ganita_purna(chihna * (aadhaara * (a + antar_b) + antar_a * antar_b), "nikhilam");
+    फल ganita_purna(chihna * (aadhaara * (prathama + antar_dvitiya) + antar_prathama * antar_dvitiya), "nikhilam");
 }
 
-# Digital root of the absolute value of an integer.
-सूत्र bijanka(n) {
-    n = parama(ganita_purna(n, "bijanka"));
-    यदि (n == 0) {
-        फल 0;
+# पूर्णाङ्कस्य निरपेक्षमानस्य बीजाङ्कः।
+सूत्र bijanka(purna) {
+    purna = parama(ganita_purna(purna, "bijanka"));
+    यदि (purna == ०) {
+        फल ०;
     }
-    फल 1 + (n - 1) % 9;
+    फल १ + (purna - १) % ९;
 }
