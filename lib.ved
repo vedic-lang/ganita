@@ -1,3 +1,377 @@
-सूत्र वर्ग(संख्या) {
-    फल संख्या * संख्या;
+# वृत्तपरिधिव्यासयोः अनुपातः, प्राकृतिकघातस्य आधारः, धनानन्तम्, असङ्ख्या च।
+मान paridhi = ३.१४१५९२६५३५८९७९३;
+मान prakriti = २.७१८२८१८२८४५९०४५;
+मान ananta = अंक("inf");
+मान asankhya = अंक("NaN");
+
+सूत्र ganita_sankhya(sankhya, naama) {
+    यदि (प्रकार(sankhya) != "अंक" || sankhya != sankhya || sankhya == ananta || sankhya == -ananta) {
+        त्रुटि(naama + ": परिमिता सङ्ख्या अपेक्षिता");
+    }
+    फल sankhya;
+}
+
+सूत्र ganita_purna(sankhya, naama) {
+    ganita_sankhya(sankhya, naama);
+    यदि (sankhya % १ != ० || sankhya > ९००७१९९२५४७४०९९१ || sankhya < -९००७१९९२५४७४०९९१) {
+        त्रुटि(naama + ": निर्दिष्टसीमायां पूर्णाङ्कः अपेक्षितः");
+    }
+    फल sankhya;
+}
+
+# सङ्ख्यायाः वर्गः।
+सूत्र varga(sankhya) {
+    ganita_sankhya(sankhya, "varga");
+    फल sankhya * sankhya;
+}
+
+# पूर्वप्रकाशितस्य वर्गसूत्रस्य नाम।
+सूत्र वर्ग(sankhya) {
+    फल sankhya * sankhya;
+}
+
+# सङ्ख्यायाः घनः।
+सूत्र ghana(sankhya) {
+    ganita_sankhya(sankhya, "ghana");
+    फल sankhya * sankhya * sankhya;
+}
+
+# परिमितसङ्ख्यायाः निरपेक्षमानम्।
+सूत्र parama(sankhya) {
+    ganita_sankhya(sankhya, "parama");
+    यदि (sankhya < ०) {
+        फल -sankhya;
+    }
+    फल sankhya + ०;
+}
+
+# दत्तसङ्ख्यायाः समः अथवा ततो न्यूनः महत्तमः पूर्णाङ्कः।
+सूत्र adhah(sankhya) {
+    ganita_sankhya(sankhya, "adhah");
+    मान shesha = sankhya % १;
+    यदि (shesha < ०) {
+        फल (sankhya - shesha) - १;
+    }
+    फल sankhya - shesha;
+}
+
+# दत्तसङ्ख्यायाः समः अथवा ततोऽधिकः लघुतमः पूर्णाङ्कः।
+सूत्र urdhva(sankhya) {
+    ganita_sankhya(sankhya, "urdhva");
+    मान shesha = sankhya % १;
+    यदि (shesha > ०) {
+        फल (sankhya - shesha) + १;
+    }
+    फल sankhya - shesha;
+}
+
+# पुनरावृत्त्या मूलानयनात् पूर्वं सङ्ख्यां लघ्वन्तराले स्थापयति।
+सूत्र ganita_mula(sankhya, ghana_sanketa) {
+    यदि (sankhya == ०) {
+        फल sankhya;
+    }
+    मान mana = १;
+    मान guna = ४;
+    यदि (ghana_sanketa) {
+        guna = ८;
+    }
+    पर्यन्त (sankhya < १) {
+        sankhya = sankhya * guna;
+        mana = mana / २;
+    }
+    पर्यन्त (sankhya >= guna) {
+        sankhya = sankhya / guna;
+        mana = mana * २;
+    }
+    मान mula = १;
+    चक्र (मान anukrama = ०; anukrama < ८; anukrama = anukrama + १) {
+        यदि (ghana_sanketa) {
+            mula = (२ * mula + sankhya / (mula * mula)) / ३;
+        } अथ {
+            mula = (mula + sankhya / mula) / २;
+        }
+    }
+    फल mula * mana;
+}
+
+# अनृणसङ्ख्यायाः वर्गमूलम्।
+सूत्र vargamula(sankhya) {
+    ganita_sankhya(sankhya, "vargamula");
+    यदि (sankhya < ०) {
+        त्रुटि("vargamula: वर्गमूलाय अनृणा सङ्ख्या अपेक्षिता");
+    }
+    फल ganita_mula(sankhya, असत्य);
+}
+
+# धनऋणयोः वास्तविकं घनमूलम्।
+सूत्र ghanamula(sankhya) {
+    ganita_sankhya(sankhya, "ghanamula");
+    यदि (sankhya < ०) {
+        फल -ganita_mula(-sankhya, सत्य);
+    }
+    फल ganita_mula(sankhya, सत्य);
+}
+
+# धनसङ्ख्यायाः प्राकृतिकः लघुगणकः। द्विघातैः मानं लघूकरोति।
+सूत्र ganita_prakrita_laghu(sankhya) {
+    मान ghata_dvi = ०;
+    पर्यन्त (sankhya > १.४१४२१३५६२३७३०९५१) {
+        sankhya = sankhya / २;
+        ghata_dvi = ghata_dvi + १;
+    }
+    पर्यन्त (sankhya < ०.७०७१०६७८११८६५४७६) {
+        sankhya = sankhya * २;
+        ghata_dvi = ghata_dvi - १;
+    }
+    मान apara = (sankhya - १) / (sankhya + १);
+    मान apara_varga = apara * apara;
+    मान pada = apara;
+    मान yoga = apara;
+    चक्र (मान anukrama = ३; anukrama <= २५; anukrama = anukrama + २) {
+        pada = pada * apara_varga;
+        yoga = yoga + pada / anukrama;
+    }
+    फल २ * yoga + ghata_dvi * ०.६९३१४७१८०५५९९४५३;
+}
+
+# लघ्वन्तराले श्रेण्या प्राकृतिकघातम् आनयति, ततः द्विघातेन गुणयति।
+सूत्र ganita_prakrita_ghata(sankhya) {
+    यदि (sankhya > ७०९.७८२७१२८९३३८४) {
+        फल ananta;
+    }
+    यदि (sankhya < -७४५.१३३२१९१०१९४११) {
+        फल ०;
+    }
+    मान laghu_dvi = ०.६९३१४७१८०५५९९४५३;
+    मान ghata_dvi = adhah(sankhya / laghu_dvi);
+    मान shesha = (sankhya - ghata_dvi * ०.६९३१४७१८०३६९१२३८) - ghata_dvi * ०.०००००००००१९०८२१४९२९२७०५८७७;
+    मान pada = १;
+    मान yoga = १;
+    चक्र (मान anukrama = १; anukrama <= १७; anukrama = anukrama + १) {
+        pada = pada * shesha / anukrama;
+        yoga = yoga + pada;
+    }
+    पर्यन्त (ghata_dvi > ०) {
+        yoga = yoga * २;
+        ghata_dvi = ghata_dvi - १;
+    }
+    पर्यन्त (ghata_dvi < ०) {
+        yoga = yoga / २;
+        ghata_dvi = ghata_dvi + १;
+    }
+    फल yoga;
+}
+
+# वास्तविकः घातः। पूर्णघाते पुनर्वर्गीकरणम्। शून्यस्य शून्यघातः एकः।
+सूत्र ghata(sankhya, apara) {
+    ganita_sankhya(sankhya, "ghata");
+    ganita_sankhya(apara, "ghata");
+    यदि (apara == ०) {
+        फल १;
+    }
+    यदि (sankhya == ०) {
+        यदि (apara < ०) {
+            त्रुटि("ghata: शून्यस्य ऋणघाते शून्येन भागः निषिद्धः");
+        }
+        फल ०;
+    }
+    यदि (apara % १ != ०) {
+        यदि (sankhya < ०) {
+            त्रुटि("ghata: ऋणाधारे पूर्णाङ्कः घातः अपेक्षितः");
+        }
+        फल ganita_prakrita_ghata(apara * ganita_prakrita_laghu(sankhya));
+    }
+    यदि (apara < ०) {
+        sankhya = १ / sankhya;
+        apara = -apara;
+    }
+    मान yoga = १;
+    पर्यन्त (apara > ०) {
+        यदि (apara % २ != ०) {
+            yoga = yoga * sankhya;
+        }
+        apara = adhah(apara / २);
+        यदि (apara > ०) {
+            sankhya = sankhya * sankhya;
+        }
+    }
+    फल yoga;
+}
+
+# अनृणपूर्णाङ्कस्य क्रमगुणितम्। १७० इत्यस्मादधिके फलम् अनन्तम्।
+सूत्र kramagunita(purna) {
+    ganita_purna(purna, "kramagunita");
+    यदि (purna < ०) {
+        त्रुटि("kramagunita: क्रमगुणिताय अनृणः पूर्णाङ्कः अपेक्षितः");
+    }
+    यदि (purna > १७०) {
+        फल ananta;
+    }
+    मान guna = १;
+    चक्र (मान anukrama = २; anukrama <= purna; anukrama = anukrama + १) {
+        guna = guna * anukrama;
+    }
+    फल guna;
+}
+
+# शेषप्रक्रियया अनृणः महत्तमसाधारणभाजकः।
+सूत्र mahattama(prathama, dvitiya) {
+    prathama = parama(ganita_purna(prathama, "mahattama"));
+    dvitiya = parama(ganita_purna(dvitiya, "mahattama"));
+    पर्यन्त (dvitiya != ०) {
+        मान shesha = prathama % dvitiya;
+        prathama = dvitiya;
+        dvitiya = shesha;
+    }
+    फल prathama;
+}
+
+# अनृणः लघुतमसाधारणगुणजः। फलस्य पूर्णाङ्कसीमां परीक्षते।
+सूत्र laghuttama(prathama, dvitiya) {
+    prathama = parama(ganita_purna(prathama, "laghuttama"));
+    dvitiya = parama(ganita_purna(dvitiya, "laghuttama"));
+    यदि (prathama == ० || dvitiya == ०) {
+        फल ०;
+    }
+    फल ganita_purna((prathama / mahattama(prathama, dvitiya)) * dvitiya, "laghuttama");
+}
+
+# त्रिज्यामानात् कोणांशान् आनयति।
+सूत्र amsha(sankhya) {
+    ganita_sankhya(sankhya, "amsha");
+    फल sankhya * (१८० / paridhi);
+}
+
+# कोणांशेभ्यः त्रिज्यामानम् आनयति।
+सूत्र rediyana(sankhya) {
+    ganita_sankhya(sankhya, "rediyana");
+    फल sankhya * (paridhi / १८०);
+}
+
+सूत्र ganita_kona(sankhya) {
+    sankhya = sankhya % (२ * paridhi);
+    यदि (sankhya > paridhi) {
+        sankhya = sankhya - २ * paridhi;
+    } अथ यदि (sankhya < -paridhi) {
+        sankhya = sankhya + २ * paridhi;
+    }
+    फल sankhya;
+}
+
+सूत्र ganita_trikona(sankhya, pada, prathama) {
+    मान apara = -sankhya * sankhya;
+    मान yoga = pada;
+    चक्र (मान anukrama = prathama; anukrama <= २०; anukrama = anukrama + २) {
+        pada = pada * apara / (anukrama * (anukrama + १));
+        yoga = yoga + pada;
+    }
+    फल yoga;
+}
+
+# त्रिज्यामानेन दत्तस्य कोणस्य ज्या।
+सूत्र jya(sankhya) {
+    sankhya = ganita_kona(ganita_sankhya(sankhya, "jya"));
+    यदि (sankhya > paridhi / २) {
+        sankhya = paridhi - sankhya;
+    } अथ यदि (sankhya < -paridhi / २) {
+        sankhya = -paridhi - sankhya;
+    }
+    फल ganita_trikona(sankhya, sankhya, २);
+}
+
+# त्रिज्यामानेन दत्तस्य कोणस्य कोज्या।
+सूत्र kojya(sankhya) {
+    sankhya = parama(ganita_kona(ganita_sankhya(sankhya, "kojya")));
+    यदि (sankhya > paridhi / ४) {
+        मान kona = paridhi / २ - sankhya;
+        फल ganita_trikona(kona, kona, २);
+    }
+    फल ganita_trikona(sankhya, १, १);
+}
+
+# त्रिज्यामानेन दत्तस्य कोणस्य स्पर्शज्या। कोज्या शून्या चेत् दोषः।
+सूत्र sparshajya(sankhya) {
+    ganita_sankhya(sankhya, "sparshajya");
+    मान bhajaka = kojya(sankhya);
+    यदि (bhajaka == ०) {
+        त्रुटि("sparshajya: कोज्या शून्या चेत् स्पर्शज्या अनिर्दिष्टा");
+    }
+    फल jya(sankhya) / bhajaka;
+}
+
+# कर्णः। वर्गीकरणात् पूर्वं दीर्घतरभुजया मानं लघूकरोति।
+सूत्र karna(sankhya, apara) {
+    sankhya = parama(ganita_sankhya(sankhya, "karna"));
+    apara = parama(ganita_sankhya(apara, "karna"));
+    यदि (apara > sankhya) {
+        मान dhaarana = sankhya;
+        sankhya = apara;
+        apara = dhaarana;
+    }
+    यदि (sankhya == ०) {
+        फल ०;
+    }
+    मान anupata = apara / sankhya;
+    फल sankhya * vargamula(१ + anupata * anupata);
+}
+
+# धनसङ्ख्यायाः लघुगणकः। आधारः धनः एकभिन्नश्च।
+सूत्र laghu(sankhya, aadhaara) {
+    ganita_sankhya(sankhya, "laghu");
+    ganita_sankhya(aadhaara, "laghu");
+    यदि (sankhya <= ० || aadhaara <= ० || aadhaara == १) {
+        त्रुटि("laghu: धना सङ्ख्या धनः एकभिन्नश्च आधारः अपेक्षितौ");
+    }
+    फल ganita_prakrita_laghu(sankhya) / ganita_prakrita_laghu(aadhaara);
+}
+
+# धनसङ्ख्यायाः दशाधारलघुगणकः।
+सूत्र laghu10(sankhya) {
+    ganita_sankhya(sankhya, "laghu10");
+    यदि (sankhya <= ०) {
+        त्रुटि("laghu10: धना सङ्ख्या अपेक्षिता");
+    }
+    फल ganita_prakrita_laghu(sankhya) / २.३०२५८५०९२९९४०४६;
+}
+
+# पञ्चान्तपूर्णाङ्कस्य वर्गः। पूर्वभागं तदेकाधिकेन गुणयति।
+सूत्र ekadhikena(purna) {
+    purna = parama(ganita_purna(purna, "ekadhikena"));
+    यदि (purna % १० != ५) {
+        त्रुटि("ekadhikena: पञ्चान्तः पूर्णाङ्कः अपेक्षितः");
+    }
+    मान purva = (purna - ५) / १०;
+    फल ganita_purna(१०० * purva * (purva + १) + २५, "ekadhikena");
+}
+
+# समीपस्थेन दशघातेन सापेक्षान्तराभ्यां च पूर्णाङ्कौ गुणयति।
+सूत्र nikhilam(prathama, dvitiya) {
+    ganita_purna(prathama, "nikhilam");
+    ganita_purna(dvitiya, "nikhilam");
+    मान chihna = १;
+    यदि ((prathama < ० && dvitiya >= ०) || (prathama >= ० && dvitiya < ०)) {
+        chihna = -१;
+    }
+    prathama = parama(prathama);
+    dvitiya = parama(dvitiya);
+    मान aadhaara = १;
+    पर्यन्त (aadhaara * ५ < prathama && aadhaara * ५ < dvitiya) {
+        aadhaara = aadhaara * १०;
+    }
+    मान antar_prathama = prathama - aadhaara;
+    मान antar_dvitiya = dvitiya - aadhaara;
+    # दूरस्थयोः सङ्ख्ययोः मध्यवर्तिमानानि सीमायां स्थापयति।
+    यदि (parama(antar_prathama) > aadhaara / २ || parama(antar_dvitiya) > aadhaara / २ || aadhaara > १०००००००) {
+        फल ganita_purna(chihna * prathama * dvitiya, "nikhilam");
+    }
+    फल ganita_purna(chihna * (aadhaara * (prathama + antar_dvitiya) + antar_prathama * antar_dvitiya), "nikhilam");
+}
+
+# पूर्णाङ्कस्य निरपेक्षमानस्य बीजाङ्कः।
+सूत्र bijanka(purna) {
+    purna = parama(ganita_purna(purna, "bijanka"));
+    यदि (purna == ०) {
+        फल ०;
+    }
+    फल १ + (purna - १) % ९;
 }
